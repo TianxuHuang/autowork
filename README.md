@@ -25,7 +25,7 @@
 
 ### 1. 准备 MuMu
 
-1. 安装并启动 MuMu，安装「得力 e+」（包名 `com.delicloud.app.smartoffice`），登录你的账号。
+1. 安装并启动 MuMu，安装「得力 e+」，登录你的账号。
 2. 打开 App 首页「今日考勤」卡片，确认显示 **已在打卡范围内**。
 3. 如果显示「重新定位 / 不在打卡位置内」：在 MuMu 侧边工具栏点「定位」，搜索并选中你的打卡点，保存后再刷新 App。
 
@@ -88,7 +88,7 @@ python deli_checkin.py checkin
 
 ### 5. 注册定时任务
 
-以当前登录用户身份执行（无需管理员）：
+以当前登录用户身份执行（无需管理员），路径按你电脑实际路径：
 
 ```powershell
 d:\abc\autowork\install_tasks.bat
@@ -112,7 +112,7 @@ d:\abc\autowork\install_tasks.bat
 不需要推送可跳过，脚本会在缺少 `target_openid` 时自动跳过。
 
 1. 在 [QQ 开放平台](https://q.qq.com/) 创建机器人，拿到 `AppID` 与 `AppSecret`。
-2. 复制 `qq_bot.example.json` 为 `qq_bot.json`（该文件已在 `.gitignore` 中，不会被提交），填入你的凭据：
+2. 复制 `qq_bot.example.json` 为 `qq_bot.json`，填入你的凭据：
 
 ```json
 {
@@ -135,7 +135,7 @@ d:\abc\autowork\install_tasks.bat
 | `run_checkin.bat` | 启动器，供计划任务调用，支持传参（默认 `checkin`） |
 | `install_tasks.bat` | 注册/更新四个计划任务 |
 | `qq_bot.example.json` | QQ 配置模板，复制为 `qq_bot.json` 后填写 |
-| `qq_bot.json` | QQ 机器人凭据与推送目标（含密钥，已被 `.gitignore` 排除） |
+| `qq_bot.json` | QQ 机器人凭据与推送目标 |
 | `deli_checkin.log` | 脚本日志，含状态、打卡结果、失败原因 |
 | `checkin_run.log` | bat 层日志，含每次开始/结束时间与退出码 |
 
