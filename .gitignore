@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 运行日志
+*.log
+
+# 含明文 AppSecret，禁止提交
+qq_bot.json
+
+# 编辑器
+.vscode/
+.idea/
