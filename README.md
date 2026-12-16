@@ -111,7 +111,9 @@ d:\abc\autowork\install_tasks.bat
 
 ### 6. 可选：QQ 推送
 
-不需要推送可跳过，脚本会在缺少 `target_openid` 时自动跳过。
+**不推送 QQ 就完全不用管这个文件**：不创建 `qq_bot.json` 也能正常打卡，脚本会在日志里记一条 `INFO 未配置 QQ 推送（没有 qq_bot.json），跳过`，不会报错，也不影响打卡结果和退出码。
+
+只有想接收推送时才需要下面三步：
 
 1. 在 [QQ 开放平台](https://q.qq.com/) 创建机器人，拿到 `AppID` 与 `AppSecret`。
 2. 复制 `qq_bot.example.json` 为 `qq_bot.json`，填入你的凭据：
@@ -137,8 +139,8 @@ d:\abc\autowork\install_tasks.bat
 | `deli_checkin.py` | 主脚本：连接模拟器、识别状态、打卡、推送 |
 | `run_checkin.bat` | 启动器，供计划任务调用，支持传参（默认 `checkin`） |
 | `install_tasks.bat` | 注册/更新四个计划任务 |
-| `qq_bot.example.json` | QQ 配置模板，复制为 `qq_bot.json` 后填写 |
-| `qq_bot.json` | QQ 机器人凭据与推送目标 |
+| `qq_bot.example.json` | QQ 配置模板（可选），复制为 `qq_bot.json` 后填写 |
+| `qq_bot.json` | QQ 机器人凭据与推送目标（可选，不推送就不需要此文件） |
 | `deli_checkin.log` | 脚本日志，含状态、打卡结果、失败原因 |
 | `checkin_run.log` | bat 层日志，含每次开始/结束时间与退出码 |
 

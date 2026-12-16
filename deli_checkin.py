@@ -236,15 +236,23 @@ def checkin(d, force=False):
 
 
 def qq_notify(text):
-    """把打卡状态私聊推送到 QQ 机器人绑定的用户。"""
+    """把打卡状态私聊推送到 QQ 机器人绑定的用户。未配置时静默跳过。"""
     try:
         with open(QQ_CFG, encoding="utf-8") as f:
             cfg = json.load(f)
-        openid = cfg.get("target_openid")
-        if not openid:
-            log.warning("QQ 推送跳过：qq_bot.json 未配置 target_openid")
-            return False
+    except FileNotFoundError:
+        log.info("未配置 QQ 推送（没有 qq_bot.json），跳过")
+        return False
+    except Exception as e:
+        log.warning("QQ 配置读取失败：%s", e)
+        return False
 
+    openid = cfg.get("target_openid")
+    if not openid:
+        log.info("未配置 QQ 推送（target_openid 为空），跳过")
+        return False
+
+    try:
         req = urllib.request.Request(
             "https://bots.qq.com/app/getAppAccessToken",
             data=json.dumps({"appId": cfg["app_id"],
