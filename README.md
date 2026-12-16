@@ -16,7 +16,7 @@
 |---|---|
 | 系统 | Windows 10/11，需保持当前用户登录状态 |
 | 模拟器 | MuMu 模拟器（本项目在 MuMu 15 上验证），已安装并登录「得力 e+」 |
-| Python | 3.9+，已安装 `uiautomator2` |
+| Python | 3.9+，依赖见 `requirements.txt` |
 | 网络 | 能访问 `bots.qq.com`、`api.sgroup.qq.com`（仅 QQ 推送需要） |
 
 > 脚本走 ADB 通道，模拟器最小化、窗口被遮挡、电脑锁屏都不影响执行。
@@ -41,8 +41,10 @@
 ### 2. 安装 Python 依赖
 
 ```powershell
-python -m pip install uiautomator2
+python -m pip install -r requirements.txt
 ```
+
+`requirements.txt` 中只有一项必需依赖：`uiautomator2`（会自动带上 `adbutils`、`requests` 等子依赖）。
 
 ### 3. 修改脚本配置
 
@@ -131,6 +133,7 @@ d:\abc\autowork\install_tasks.bat
 
 | 文件 | 说明 |
 |---|---|
+| `requirements.txt` | Python 依赖清单，`pip install -r requirements.txt` |
 | `deli_checkin.py` | 主脚本：连接模拟器、识别状态、打卡、推送 |
 | `run_checkin.bat` | 启动器，供计划任务调用，支持传参（默认 `checkin`） |
 | `install_tasks.bat` | 注册/更新四个计划任务 |
